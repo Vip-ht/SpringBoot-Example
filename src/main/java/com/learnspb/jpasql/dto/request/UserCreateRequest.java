@@ -7,9 +7,9 @@ import java.time.LocalDate;
 
 public class UserCreateRequest {
 
-    @Size(min = 3, message = "username must be at least 3 characters")
+    @Size(min = 3, message = "USER_INVALID")
     private String username;
-    @Size(min = 8, message = "password must be at least 8 characters")
+    @Size(min = 8, message = "PASS_INVALID")
     private String password;
     private String firstName;
     private String lastName;

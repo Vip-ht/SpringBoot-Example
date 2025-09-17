@@ -1,5 +1,6 @@
 package com.learnspb.jpasql.controller;
 
+import com.learnspb.jpasql.dto.request.ApiResponse;
 import com.learnspb.jpasql.dto.request.UserCreateRequest;
 import com.learnspb.jpasql.dto.request.UserUpdateRequest;
 import com.learnspb.jpasql.entity.User;
@@ -17,8 +18,11 @@ public class UserController {
     private UserService userService;
 
     @PostMapping
-    User createUser(@RequestBody @Valid UserCreateRequest request){
-        return userService.createUser(request);
+    ApiResponse<User> createUser(@RequestBody @Valid UserCreateRequest request){
+        ApiResponse<User> apiResponse = new ApiResponse<>();
+
+        apiResponse.setResult(userService.createUser(request));
+        return apiResponse;
     }
 
     @GetMapping

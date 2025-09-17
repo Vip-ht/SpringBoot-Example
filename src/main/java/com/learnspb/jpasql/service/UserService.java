@@ -3,6 +3,8 @@ package com.learnspb.jpasql.service;
 import com.learnspb.jpasql.dto.request.UserCreateRequest;
 import com.learnspb.jpasql.dto.request.UserUpdateRequest;
 import com.learnspb.jpasql.entity.User;
+import com.learnspb.jpasql.exception.AppException;
+import com.learnspb.jpasql.exception.ErrorCode;
 import com.learnspb.jpasql.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -18,7 +20,7 @@ public class UserService {
         User user = new User();
 
         if (userRepository.existsByUsername(request.getUsername()))
-            throw new RuntimeException("User invalid");
+            throw new AppException(ErrorCode.USER_EXISTED);
 
         user.setUsername(request.getUsername());
         user.setPassword(request.getPassword());
